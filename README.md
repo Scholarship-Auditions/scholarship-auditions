@@ -1,6 +1,6 @@
 # Scholarship Auditions
 
-A from-scratch React and Vite rebuild of ScholarshipAuditions.com. The site preserves the existing navigation, brand palette, program information, and source imagery while introducing a responsive design system, motion, accessible forms, and optimized WebP assets.
+A React and Vite rebuild of ScholarshipAuditions.com. The site preserves the existing navigation, brand palette, program information, and source imagery while introducing a responsive design system, motion, accessible forms, and optimized WebP assets.
 
 ## Local development
 
