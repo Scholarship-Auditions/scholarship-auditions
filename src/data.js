@@ -45,8 +45,8 @@ export const offerings = [
     image: '/images/portfolio-between-bands.webp',
     description:
       'Interactive stories, games, radio, and activities designed for the marching band community.',
-    href: null,
-    status: 'Coming Soon',
+    href: 'https://betweenbands.org/',
+    status: 'Live',
   },
   {
     title: 'National Scholastic Musicians Awards',
