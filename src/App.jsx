@@ -715,15 +715,25 @@ function ResearchPage() {
           <div className="shell research-project-layout">
             <Reveal className="project-heading">
               <h2>The professionalism of collegiate music recruiting.</h2>
-              <p>A six-part resource created to help school of music recruiters build more thoughtful and effective programs.</p>
+              <p>A six-part course for school of music recruiters featuring Dr. Steven Moore, Associate Dean of Undergraduate Studies at the Frost School of Music.</p>
             </Reveal>
-            <div className="project-accordion">
+            <div className="research-lessons">
               {researchProjects.map((project, index) => (
-                <Reveal delay={index * 0.04} key={project.title}>
-                  <details>
-                    <summary><span>{project.title}</span><ArrowRight /></summary>
+                <Reveal className="research-lesson" delay={index * 0.04} key={project.title}>
+                  <div className="research-video">
+                    <iframe
+                      src={project.video}
+                      title={`${project.title} recruiting lesson`}
+                      loading="lazy"
+                      allow="autoplay; fullscreen"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                    />
+                  </div>
+                  <div>
+                    <h3>{project.title}</h3>
                     <p>{project.description}</p>
-                  </details>
+                  </div>
                 </Reveal>
               ))}
             </div>

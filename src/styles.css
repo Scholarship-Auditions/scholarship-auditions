@@ -1311,43 +1311,48 @@ h3 {
   font-size: clamp(2.35rem, 4vw, 4.4rem);
 }
 
-.project-accordion details {
+.research-lessons {
+  display: grid;
+  gap: 42px;
+}
+
+.research-lesson {
+  padding-bottom: 42px;
   border-bottom: 1px solid var(--line);
 }
 
-.project-accordion summary {
-  min-height: 94px;
-  padding: 26px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  color: var(--text);
-  font-size: 1.08rem;
-  font-weight: 750;
-  cursor: pointer;
-  list-style: none;
+.research-lesson:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
-.project-accordion summary::-webkit-details-marker {
-  display: none;
+.research-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #12151d;
+  box-shadow: var(--shadow);
 }
 
-.project-accordion summary svg {
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  color: #121629;
-  transition: transform 0.25s ease;
+.research-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
-.project-accordion details[open] summary svg {
-  transform: rotate(90deg);
+.research-lesson h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
 }
 
-.project-accordion details p {
+.research-lesson p {
   max-width: 58ch;
-  margin: -8px 0 30px;
+  margin-bottom: 0;
 }
 
 .contact-section {

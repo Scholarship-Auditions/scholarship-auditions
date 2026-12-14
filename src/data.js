@@ -187,28 +187,33 @@ export const partnerInstitutions = [
 
 export const researchProjects = [
   {
-    title: 'The Professionalism of Collegiate Music Recruiting',
-    description:
-      'A comprehensive course for school of music recruiters featuring Dr. Steven Moore of the Frost School of Music.',
+    title: 'Introduction',
+    description: 'A nine-point plan for achieving success in collegiate music recruiting.',
+    video: 'https://drive.google.com/file/d/1aggx9Ojn6oA8E5BdLAWOUmY42NNfhsxT/preview',
   },
   {
     title: 'Principles and Terms of Recruiting',
-    description: 'Core terms and fundamentals that support a consistent, student-centered recruiting process.',
+    description: 'Core terms and fundamentals of collegiate music recruiting.',
+    video: 'https://drive.google.com/file/d/1JRbpe3azgxTssfy8zUsEnn4MCEM5BSwQ/preview',
   },
   {
     title: 'Goal Setting',
-    description: 'Practical metrics for setting goals and tracking progress across the recruitment cycle.',
+    description: 'Metrics for setting goals and tracking them through each stage of the recruitment process.',
+    video: 'https://drive.google.com/file/d/1Q-YpeqWjMzOrRYtK3wagTcIlMtza3HKt/preview',
   },
   {
     title: 'Building a Funnel for Success',
-    description: 'A framework for charting recruitment needs by instrument, ensemble, and academic program.',
+    description: 'How to chart a recruiting funnel by instrument and program to help students succeed.',
+    video: 'https://drive.google.com/file/d/1oKkqSivWWVH5dbSPejT95N9LRfx8NCJt/preview',
   },
   {
     title: 'Identifying Prospective Students',
-    description: 'Research into where colleges can find and responsibly engage promising student musicians.',
+    description: 'How and where colleges find their best prospective students.',
+    video: 'https://drive.google.com/file/d/1IIkuJLK8TOnlw1Hca0ZglTie0vggYyEK/preview',
   },
   {
     title: 'Value Proposition',
-    description: 'Guidance for articulating a clear program value and staging effective recruiting events.',
+    description: 'How to articulate the right value proposition for each student and stage effective recruiting events.',
+    video: 'https://drive.google.com/file/d/1KNpFdj5zb2va6AIDUEoAwhpWzWuhXs_X/preview',
   },
 ]
