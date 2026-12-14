@@ -1228,6 +1228,49 @@ h3 {
   color: #c4dae9;
 }
 
+.exit-interview {
+  --text: #ffffff;
+  --text-soft: #ffffff;
+  --muted: #c4dae9;
+  background: #12151d;
+  color: var(--text);
+}
+
+.exit-interview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  align-items: center;
+  gap: clamp(56px, 8vw, 120px);
+}
+
+.exit-interview-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-card);
+  background: #0e0e0e;
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.28);
+}
+
+.exit-interview-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.exit-interview-copy h2 {
+  margin-bottom: 24px;
+  font-size: clamp(2.35rem, 4.3vw, 4.6rem);
+}
+
+.exit-interview-copy p {
+  max-width: 52ch;
+  margin-bottom: 0;
+}
+
 .institution-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1676,7 +1719,8 @@ h3 {
   .internship-heading,
   .impact-layout,
   .research-preview-grid,
-  .testimonial-grid {
+  .testimonial-grid,
+  .exit-interview-grid {
     grid-template-columns: 1fr;
     gap: 50px;
   }

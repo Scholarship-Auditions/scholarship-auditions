@@ -662,6 +662,24 @@ function InternshipPage() {
             </Reveal>
           </div>
         </section>
+        <section className="exit-interview section-space">
+          <div className="shell exit-interview-grid">
+            <Reveal className="exit-interview-video">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/PFKf0yDUKqQ"
+                title="Scholarship Auditions internship exit interview"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </Reveal>
+            <Reveal className="exit-interview-copy" delay={0.08}>
+              <h2>Reflection strengthens every new class.</h2>
+              <p>During the closing week, each intern completes an exit interview. Their written and video reflections document the experience and help the team improve the program for future students.</p>
+            </Reveal>
+          </div>
+        </section>
         <section className="institutions-section section-space">
           <div className="shell">
             <Reveal className="section-intro">
