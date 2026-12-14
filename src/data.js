@@ -29,8 +29,8 @@ export const offerings = [
     image: '/images/portfolio-director-letters.webp',
     description:
       'Topic-specific communication resources created for the real needs of scholastic music educators.',
-    href: 'https://directorletters.com/home',
-    status: 'Live',
+    href: null,
+    status: 'Site Unavailable',
   },
   {
     title: 'My Music Future',
@@ -45,8 +45,8 @@ export const offerings = [
     image: '/images/portfolio-between-bands.webp',
     description:
       'Interactive stories, games, radio, and activities designed for the marching band community.',
-    href: 'https://betweenbands.com/',
-    status: 'Live',
+    href: null,
+    status: 'Coming Soon',
   },
   {
     title: 'National Scholastic Musicians Awards',
@@ -70,7 +70,7 @@ export const offerings = [
     description:
       'A central hub designed to connect accomplished conductors with honor ensemble organizers.',
     href: null,
-    status: 'In development',
+    status: 'Coming Soon',
   },
 ]
 

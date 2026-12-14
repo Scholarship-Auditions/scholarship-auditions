@@ -161,10 +161,9 @@ function Footer() {
         </div>
         <div>
           <h3>Our network</h3>
-          <a href="https://accoladi.com/" target="_blank" rel="noreferrer">Accoladi</a>
-          <a href="https://www.mymusicfuture.com/" target="_blank" rel="noreferrer">My Music Future</a>
-          <a href="https://betweenbands.com/" target="_blank" rel="noreferrer">Between Bands</a>
-          <a href="https://nationalscholasticjuniormusiciansawards.com/" target="_blank" rel="noreferrer">Junior Musicians Awards</a>
+          {offerings.filter((item) => item.href).slice(0, 4).map((item) => (
+            <a href={item.href} key={item.title} target="_blank" rel="noreferrer">{item.title}</a>
+          ))}
         </div>
       </div>
       <div className="footer-bottom shell">
