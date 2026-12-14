@@ -84,6 +84,17 @@ img {
   max-width: 100%;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 p,
 h1,
 h2,
@@ -344,14 +355,27 @@ h3 {
   background: #071528;
 }
 
+.hero-slides,
 .hero-media,
 .hero-scrim {
   position: absolute;
   inset: 0;
 }
 
-.hero-media {
+.hero-slides {
   z-index: -2;
+}
+
+.hero-media {
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1.025);
+  transition: opacity 0.8s ease, transform 7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-media.is-active {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .hero-media img {
@@ -359,7 +383,6 @@ h3 {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  animation: hero-enter 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-scrim {
@@ -376,7 +399,8 @@ h3 {
 }
 
 .hero-copy h1 {
-  max-width: 10.5ch;
+  max-width: 13ch;
+  min-height: 1.92em;
   margin-bottom: 24px;
   color: #f5f4f0;
   font-size: clamp(3.2rem, 6.4vw, 6.3rem);
@@ -393,9 +417,65 @@ h3 {
   line-height: 1.65;
 }
 
-@keyframes hero-enter {
-  from { opacity: 0; transform: scale(1.035); }
-  to { opacity: 1; transform: scale(1); }
+.typed-headline {
+  display: block;
+}
+
+.typing-cursor {
+  width: 0.075em;
+  height: 0.78em;
+  margin-left: 0.08em;
+  display: inline-block;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: cursor-blink 0.65s steps(1, end) infinite;
+}
+
+.hero-controls {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-controls button {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 50%;
+  background: rgba(7, 21, 40, 0.62);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-controls button:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.hero-controls button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.hero-controls button:active {
+  transform: scale(0.96);
+}
+
+.hero-controls svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes cursor-blink {
+  0%, 48% { opacity: 1; }
+  49%, 100% { opacity: 0; }
 }
 
 .audience-band {

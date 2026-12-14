@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
@@ -12,6 +13,8 @@ import {
   List,
   MagnifyingGlass,
   Moon,
+  Pause,
+  Play,
   Quotes,
   Sparkle,
   Sun,
@@ -320,36 +323,149 @@ function InternRail() {
   )
 }
 
-function HomePage() {
+const heroSlides = [
+  { image: '/images/hero-slide-1.webp', title: 'Dream Big With Us!' },
+  { image: '/images/hero-slide-2.webp', title: 'Connecting Dreams' },
+  { image: '/images/hero-slide-3.webp', title: 'Unleashing Opportunities' },
+  { image: '/images/hero-slide-4.webp', title: "It's All About You!" },
+]
+
+function HeroCarousel() {
   const reduceMotion = useReducedMotion()
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [typedTitle, setTypedTitle] = useState('')
+  const [isPlaying, setIsPlaying] = useState(true)
+  const [isInteracting, setIsInteracting] = useState(false)
+  const activeSlide = heroSlides[activeIndex]
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setTypedTitle(activeSlide.title)
+      return undefined
+    }
+
+    let characterIndex = 0
+    setTypedTitle('')
+    const typingTimer = window.setInterval(() => {
+      characterIndex += 1
+      setTypedTitle(activeSlide.title.slice(0, characterIndex))
+      if (characterIndex >= activeSlide.title.length) window.clearInterval(typingTimer)
+    }, 54)
+
+    return () => window.clearInterval(typingTimer)
+  }, [activeSlide.title, reduceMotion])
+
+  useEffect(() => {
+    if (reduceMotion || !isPlaying || isInteracting) return undefined
+
+    const rotationTimer = window.setTimeout(() => {
+      setActiveIndex((current) => (current + 1) % heroSlides.length)
+    }, 7000)
+
+    return () => window.clearTimeout(rotationTimer)
+  }, [activeIndex, isInteracting, isPlaying, reduceMotion])
+
+  const showSlide = (index) => {
+    setActiveIndex((index + heroSlides.length) % heroSlides.length)
+    setIsPlaying(false)
+  }
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault()
+      showSlide(activeIndex - 1)
+    }
+    if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      showSlide(activeIndex + 1)
+    }
+  }
+
+  return (
+    <section
+      className="home-hero"
+      aria-label="Scholarship Auditions highlights"
+      aria-roledescription="carousel"
+      onKeyDown={handleKeyDown}
+      onMouseEnter={() => setIsInteracting(true)}
+      onMouseLeave={() => setIsInteracting(false)}
+      onFocusCapture={() => setIsInteracting(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsInteracting(false)
+      }}
+    >
+      <div className="hero-slides" aria-hidden="true">
+        {heroSlides.map((slide, index) => (
+          <div className={`hero-media ${index === activeIndex ? 'is-active' : ''}`} key={slide.image}>
+            <img
+              src={slide.image}
+              alt=""
+              loading={index === 0 ? 'eager' : 'lazy'}
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="hero-scrim" />
+      <div className="shell hero-content">
+        <motion.div
+          className="hero-copy"
+          initial={reduceMotion ? false : { opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={transition}
+        >
+          <p className="eyebrow">Scholarship Auditions</p>
+          <h1>
+            <span className="sr-only">{activeSlide.title}</span>
+            <span className="typed-headline" aria-hidden="true">
+              {typedTitle}
+              {!reduceMotion && typedTitle.length < activeSlide.title.length && <span className="typing-cursor" />}
+            </span>
+          </h1>
+          <p>Resources, research, and connections for performing arts students pursuing college opportunities.</p>
+          <div className="button-row">
+            <ButtonLink to="/about.html">Our story</ButtonLink>
+            <a className="text-link" href="#network">
+              Explore the network <ArrowRight weight="bold" />
+            </a>
+          </div>
+          <div className="hero-controls" aria-label="Carousel controls">
+            <button
+              type="button"
+              onClick={() => showSlide(activeIndex - 1)}
+              aria-label={`Previous slide: ${heroSlides[(activeIndex - 1 + heroSlides.length) % heroSlides.length].title}`}
+            >
+              <ArrowLeft weight="bold" aria-hidden="true" />
+            </button>
+            {!reduceMotion && (
+              <button
+                type="button"
+                onClick={() => setIsPlaying((current) => !current)}
+                aria-label={isPlaying ? 'Pause automatic rotation' : 'Resume automatic rotation'}
+              >
+                {isPlaying ? <Pause weight="fill" aria-hidden="true" /> : <Play weight="fill" aria-hidden="true" />}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => showSlide(activeIndex + 1)}
+              aria-label={`Next slide: ${heroSlides[(activeIndex + 1) % heroSlides.length].title}`}
+            >
+              <ArrowRight weight="bold" aria-hidden="true" />
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function HomePage() {
   return (
     <>
       <PageMeta title="Dream Big" />
       <main>
-        <section className="home-hero">
-          <div className="hero-media" aria-hidden="true">
-            <img src="/images/hero-enhanced.webp" alt="" />
-          </div>
-          <div className="hero-scrim" />
-          <div className="shell hero-content">
-            <motion.div
-              className="hero-copy"
-              initial={reduceMotion ? false : { opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={transition}
-            >
-              <p className="eyebrow">Dream big with us</p>
-              <h1>Talent needs a clear path.</h1>
-              <p>Resources, research, and connections for performing arts students pursuing college opportunities.</p>
-              <div className="button-row">
-              <ButtonLink to="/about.html">Our story</ButtonLink>
-                <a className="text-link" href="#network">
-                  Explore the network <ArrowRight weight="bold" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-        </section>
+        <HeroCarousel />
 
         <AudienceBand />
 
