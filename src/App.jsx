@@ -739,6 +739,7 @@ function ContactPage() {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const [deliveryError, setDeliveryError] = useState('')
 
   const validate = () => {
     const next = {}
@@ -749,19 +750,45 @@ function ContactPage() {
     return next
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const nextErrors = validate()
     setErrors(nextErrors)
+    setDeliveryError('')
     if (Object.keys(nextErrors).length) {
       setStatus('error')
       return
     }
+
     setStatus('loading')
-    window.setTimeout(() => {
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/miriam.hendricks@scholarshipauditions.com', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+          _subject: `Scholarship Auditions: ${form.subject.trim()}`,
+          _template: 'table',
+          _honey: '',
+        }),
+      })
+      const result = await response.json().catch(() => null)
+      const delivered = response.ok && (result?.success === true || result?.success === 'true')
+
+      if (!delivered) throw new Error(result?.message || 'Delivery was not confirmed.')
+
       setStatus('success')
       setForm(initialForm)
-    }, 700)
+    } catch {
+      setStatus('delivery-error')
+      setDeliveryError('We could not send your message. Your information is still here, so you can try again or email miriam.hendricks@scholarshipauditions.com.')
+    }
   }
 
   const updateField = (event) => {
@@ -797,7 +824,7 @@ function ContactPage() {
                 <div className="form-success" role="status">
                   <CheckCircle weight="fill" />
                   <h2>Thank you for reaching out.</h2>
-                  <p>Your message is ready for the team. This local preview does not send data until a production form service is connected.</p>
+                  <p>Your message was delivered to the Scholarship Auditions team.</p>
                   <button className="button button-secondary" type="button" onClick={() => setStatus('idle')}>Send another message</button>
                 </div>
               ) : (
@@ -825,8 +852,9 @@ function ContactPage() {
                     {errors.message && <small id="message-error">{errors.message}</small>}
                   </label>
                   {status === 'error' && <p className="form-alert" role="alert">Please review the highlighted fields.</p>}
+                  {status === 'delivery-error' && <p className="form-alert" role="alert">{deliveryError}</p>}
                   <button className="button button-primary submit-button" type="submit" disabled={status === 'loading'}>
-                    {status === 'loading' ? 'Preparing message' : 'Send message'}
+                    {status === 'loading' ? 'Sending message' : 'Send message'}
                     <ArrowRight weight="bold" />
                   </button>
                 </form>
