@@ -654,11 +654,11 @@ function InternshipPage() {
             <Reveal className="testimonial-feature">
               <Quotes weight="fill" aria-hidden="true" />
               <blockquote>“This was an excellent place to learn and flourish as a professional and as a developing young man.”</blockquote>
-              <p>Anthony Cash<br /><span>Holy Cross University, 2021 summer intern</span></p>
+              <p>Anthony Cash<br /><span>Holy Cross University, 2021 Summer Internship</span></p>
             </Reveal>
             <Reveal className="testimonial-secondary" delay={0.08}>
-              <blockquote>“There was no busy work. We had the opportunity to apply our skills to real projects the company used.”</blockquote>
-              <p>Bailey Wrenne<br /><span>Middle Tennessee State University, 2021 summer intern</span></p>
+              <blockquote>“Unlike other internships there was no busy work involved…”</blockquote>
+              <p>Bailey Wrenne<br /><span>Middle Tennessee State University, 2021 Summer Internship</span></p>
             </Reveal>
           </div>
         </section>
