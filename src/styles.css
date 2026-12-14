@@ -625,6 +625,10 @@ h3 {
   gap: 18px;
 }
 
+.portfolio-view-all {
+  margin-top: 38px;
+}
+
 .portfolio-cell {
   min-width: 0;
 }

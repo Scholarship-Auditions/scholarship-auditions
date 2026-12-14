@@ -178,8 +178,14 @@ function PageMeta({ title }) {
   const location = useLocation()
   useEffect(() => {
     document.title = `${title} | Scholarship Auditions`
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [title, location.pathname])
+    if (location.hash) {
+      window.requestAnimationFrame(() => {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'auto', block: 'start' })
+      })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+  }, [title, location.hash, location.pathname])
   return null
 }
 
@@ -396,10 +402,10 @@ function HeroCarousel() {
           </h1>
           <p>Resources, research, and connections for performing arts students pursuing college opportunities.</p>
           <div className="button-row">
-            <ButtonLink to="/about.html">Our story</ButtonLink>
-            <a className="text-link" href="#network">
-              Explore the network <ArrowRight weight="bold" />
-            </a>
+            <ButtonLink to="/about.html#offerings">Explore offerings</ButtonLink>
+            <Link className="text-link" to="/about.html">
+              Our story <ArrowRight weight="bold" />
+            </Link>
           </div>
           <div className="hero-controls" aria-label="Carousel controls">
             <button
@@ -469,6 +475,9 @@ function HomePage() {
               <p>Each offering addresses a distinct need across performance, education, recognition, recruiting, and career discovery.</p>
             </Reveal>
             <PortfolioGrid limit={6} />
+            <Reveal className="portfolio-view-all">
+              <ButtonLink to="/about.html#offerings" variant="secondary">View all offerings</ButtonLink>
+            </Reveal>
           </div>
         </section>
 
@@ -542,7 +551,7 @@ function AboutPage() {
           </div>
         </section>
         <AudienceBand />
-        <section className="section-space network-full">
+        <section className="section-space network-full" id="offerings">
           <div className="shell">
             <Reveal className="section-intro">
               <h2>Specialized resources. Shared purpose.</h2>
