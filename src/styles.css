@@ -1,47 +1,30 @@
 :root {
-  color-scheme: dark;
-  --bg: #071528;
-  --bg-soft: #0b1d34;
-  --surface: #10253e;
-  --surface-strong: #152d49;
-  --text: #f5f4f0;
-  --text-soft: #d6dce4;
-  --muted: #a9b5c4;
-  --line: rgba(230, 237, 245, 0.13);
-  --line-strong: rgba(230, 237, 245, 0.24);
-  --accent: #e6aa36;
-  --accent-hover: #f1bc52;
-  --accent-ink: #142034;
-  --danger: #ff8a86;
-  --success: #75d0a7;
-  --header: rgba(7, 21, 40, 0.9);
-  --shadow: 0 30px 70px rgba(1, 8, 18, 0.34);
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #c4dae9;
+  --surface: #ffffff;
+  --surface-strong: #c4dae9;
+  --text: #333333;
+  --text-soft: #333333;
+  --muted: #4d4d4d;
+  --line: rgba(18, 22, 41, 0.16);
+  --line-strong: rgba(18, 22, 41, 0.3);
+  --accent: #ecad34;
+  --accent-hover: #d99a25;
+  --accent-ink: #121629;
+  --danger: #9e2f2a;
+  --success: #126449;
+  --header-navy: #121629;
+  --section-dark: #12151d;
+  --card-dark: #0e0e0e;
+  --header: rgba(18, 22, 41, 0.97);
+  --shadow: 0 28px 65px rgba(18, 22, 41, 0.15);
   --radius-card: 20px;
   --radius-control: 12px;
   --header-height: 72px;
   font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-}
-
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: #f4f6f9;
-  --bg-soft: #e9edf3;
-  --surface: #ffffff;
-  --surface-strong: #dde4ec;
-  --text: #0b1b31;
-  --text-soft: #26364a;
-  --muted: #566477;
-  --line: rgba(11, 27, 49, 0.12);
-  --line-strong: rgba(11, 27, 49, 0.23);
-  --accent: #c88713;
-  --accent-hover: #ad730d;
-  --accent-ink: #ffffff;
-  --danger: #a8332f;
-  --success: #187351;
-  --header: rgba(244, 246, 249, 0.92);
-  --shadow: 0 28px 70px rgba(26, 42, 64, 0.14);
 }
 
 * {
@@ -155,11 +138,29 @@ h3 {
 .eyebrow,
 .status-text {
   margin-bottom: 18px;
-  color: var(--accent);
+  color: #121629;
   font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.home-hero .eyebrow,
+.research-preview .eyebrow,
+.site-footer .eyebrow {
+  color: #ecad34;
+}
+
+:focus-visible {
+  outline: 3px solid #121629;
+  outline-offset: 3px;
+}
+
+.site-header :focus-visible,
+.home-hero :focus-visible,
+.research-preview :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #ecad34;
 }
 
 .site-header {
@@ -167,9 +168,13 @@ h3 {
   top: 0;
   z-index: 30;
   min-height: var(--header-height);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
   background: var(--header);
   backdrop-filter: blur(18px);
+}
+
+.site-header .brand {
+  color: #ffffff;
 }
 
 .header-inner {
@@ -207,7 +212,7 @@ h3 {
 
 .desktop-nav a {
   position: relative;
-  color: var(--muted);
+  color: #c4dae9;
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -229,7 +234,7 @@ h3 {
 
 .desktop-nav a:hover,
 .desktop-nav a.active {
-  color: var(--text);
+  color: #ffffff;
 }
 
 .desktop-nav a.active::after,
@@ -249,10 +254,10 @@ h3 {
   padding: 0;
   display: inline-grid;
   place-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
+  background: #0e0e0e;
+  color: #ffffff;
   cursor: pointer;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
@@ -327,7 +332,11 @@ h3 {
 
 .button-secondary:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: #121629;
+}
+
+.research-preview .button-secondary:hover {
+  color: #ecad34;
 }
 
 .text-link {
@@ -352,7 +361,7 @@ h3 {
   align-items: center;
   isolation: isolate;
   overflow: hidden;
-  background: #071528;
+  background: #121629;
 }
 
 .hero-slides,
@@ -387,7 +396,7 @@ h3 {
 
 .hero-scrim {
   z-index: -1;
-  background: linear-gradient(90deg, rgba(4, 13, 26, 0.98) 0%, rgba(6, 18, 34, 0.92) 34%, rgba(6, 18, 34, 0.2) 72%, rgba(6, 18, 34, 0.08) 100%);
+  background: linear-gradient(90deg, rgba(18, 22, 41, 0.98) 0%, rgba(18, 22, 41, 0.92) 34%, rgba(18, 22, 41, 0.2) 72%, rgba(18, 22, 41, 0.08) 100%);
 }
 
 .hero-content {
@@ -446,7 +455,7 @@ h3 {
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.32);
   border-radius: 50%;
-  background: rgba(7, 21, 40, 0.62);
+  background: rgba(18, 22, 41, 0.72);
   color: #ffffff;
   cursor: pointer;
   backdrop-filter: blur(12px);
@@ -570,7 +579,7 @@ h3 {
 
 .mission-path > span,
 .timeline-item > span {
-  color: var(--accent);
+  color: #121629;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -708,7 +717,7 @@ h3 {
   flex: 0 0 auto;
   width: 24px;
   height: 24px;
-  color: var(--accent);
+  color: #121629;
 }
 
 .internship-preview {
@@ -758,7 +767,7 @@ h3 {
 
 .impact-numbers strong {
   margin-bottom: 8px;
-  color: var(--accent);
+  color: #121629;
   font-size: clamp(1.65rem, 3vw, 2.8rem);
   letter-spacing: -0.045em;
 }
@@ -836,8 +845,14 @@ h3 {
 }
 
 .research-preview {
+  --text: #ffffff;
+  --text-soft: #ffffff;
+  --muted: #c4dae9;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.34);
   border-top: 1px solid var(--line);
-  background: var(--bg);
+  background: #12151d;
+  color: var(--text);
 }
 
 .research-preview-grid {
@@ -867,8 +882,14 @@ h3 {
 }
 
 .site-footer {
+  --text: #ffffff;
+  --text-soft: #ffffff;
+  --muted: #c4dae9;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.32);
   border-top: 1px solid var(--line);
-  background: var(--bg-soft);
+  background: #121629;
+  color: var(--text);
 }
 
 .footer-lead {
@@ -1058,7 +1079,7 @@ h3 {
 }
 
 .future-grid span {
-  color: var(--accent);
+  color: #121629;
   font-size: 0.72rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -1078,7 +1099,8 @@ h3 {
   padding: 36px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
-  background: var(--surface);
+  background: #0e0e0e;
+  color: #ffffff;
 }
 
 .founder-quote svg,
@@ -1091,7 +1113,7 @@ h3 {
 
 .founder-quote blockquote {
   margin-bottom: 0;
-  color: var(--text);
+  color: #ffffff;
   font-size: clamp(1.3rem, 2vw, 1.75rem);
   font-weight: 650;
   line-height: 1.45;
@@ -1166,7 +1188,8 @@ h3 {
 }
 
 .testimonial-feature {
-  background: linear-gradient(140deg, var(--surface-strong), var(--surface));
+  border-color: #0e0e0e;
+  background: #0e0e0e;
 }
 
 .testimonial-feature blockquote,
@@ -1194,6 +1217,15 @@ h3 {
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 500;
+}
+
+.testimonial-feature blockquote,
+.testimonial-feature p {
+  color: #ffffff;
+}
+
+.testimonial-feature p span {
+  color: #c4dae9;
 }
 
 .institution-grid {
@@ -1246,7 +1278,7 @@ h3 {
   width: 34px;
   height: 34px;
   margin-bottom: 80px;
-  color: var(--accent);
+  color: #121629;
 }
 
 .research-pillar h2 {
@@ -1305,7 +1337,7 @@ h3 {
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
-  color: var(--accent);
+  color: #121629;
   transition: transform 0.25s ease;
 }
 
@@ -1333,7 +1365,7 @@ h3 {
   width: 42px;
   height: 42px;
   margin-bottom: 42px;
-  color: var(--accent);
+  color: #121629;
 }
 
 .contact-side h2 {
@@ -1362,7 +1394,7 @@ h3 {
 .contact-points svg {
   width: 20px;
   height: 20px;
-  color: var(--accent);
+  color: #121629;
 }
 
 .form-wrap {
@@ -1418,8 +1450,8 @@ h3 {
 
 .form-wrap input:focus,
 .form-wrap textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: #121629;
+  box-shadow: 0 0 0 3px rgba(18, 22, 41, 0.16);
 }
 
 .form-wrap input[aria-invalid='true'],
@@ -1569,7 +1601,7 @@ h3 {
   }
 
   .mobile-nav a.active {
-    color: var(--accent);
+    color: #121629;
   }
 
   .home-hero {
@@ -1581,7 +1613,7 @@ h3 {
   }
 
   .hero-scrim {
-    background: linear-gradient(90deg, rgba(4, 13, 26, 0.98), rgba(4, 13, 26, 0.82) 62%, rgba(4, 13, 26, 0.28));
+    background: linear-gradient(90deg, rgba(18, 22, 41, 0.98), rgba(18, 22, 41, 0.82) 62%, rgba(18, 22, 41, 0.28));
   }
 
   .hero-copy {
@@ -1713,7 +1745,7 @@ h3 {
   }
 
   .hero-scrim {
-    background: linear-gradient(0deg, rgba(4, 13, 26, 0.99) 4%, rgba(4, 13, 26, 0.79) 58%, rgba(4, 13, 26, 0.2) 100%);
+    background: linear-gradient(0deg, rgba(18, 22, 41, 0.99) 4%, rgba(18, 22, 41, 0.79) 58%, rgba(18, 22, 41, 0.2) 100%);
   }
 
   .hero-copy h1 {
@@ -1907,6 +1939,6 @@ h3 {
 
 @supports not (backdrop-filter: blur(18px)) {
   .site-header {
-    background: var(--bg);
+    background: #121629;
   }
 }

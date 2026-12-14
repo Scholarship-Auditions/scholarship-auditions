@@ -12,12 +12,10 @@ import {
   Handshake,
   List,
   MagnifyingGlass,
-  Moon,
   Pause,
   Play,
   Quotes,
   Sparkle,
-  Sun,
   Target,
   UsersThree,
   X,
@@ -33,23 +31,6 @@ import {
 } from './data'
 
 const transition = { duration: 0.65, ease: [0.16, 1, 0.3, 1] }
-
-function useTheme() {
-  const getInitialTheme = () => {
-    const stored = localStorage.getItem('scholarship-theme')
-    if (stored) return stored
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-  }
-
-  const [theme, setTheme] = useState(getInitialTheme)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('scholarship-theme', theme)
-  }, [theme])
-
-  return [theme, setTheme]
-}
 
 function Reveal({ children, className = '', delay = 0 }) {
   const reduceMotion = useReducedMotion()
@@ -90,7 +71,7 @@ function ButtonLink({ to, href, children, variant = 'primary', icon = true }) {
   )
 }
 
-function Header({ theme, setTheme }) {
+function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
 
@@ -118,14 +99,6 @@ function Header({ theme, setTheme }) {
         </nav>
 
         <div className="header-actions">
-          <button
-            className="icon-button"
-            type="button"
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          >
-            {theme === 'dark' ? <Sun /> : <Moon />}
-          </button>
           <button
             className="icon-button menu-button"
             type="button"
@@ -878,14 +851,13 @@ function NotFoundPage() {
 }
 
 export default function App() {
-  const [theme, setTheme] = useTheme()
   const location = useLocation()
   const pageKey = useMemo(() => location.pathname, [location.pathname])
 
   return (
     <div className="app-shell">
       <a className="skip-link" href="#page-content">Skip to content</a>
-      <Header theme={theme} setTheme={setTheme} />
+      <Header />
       <div id="page-content" tabIndex="-1">
         <AnimatePresence mode="wait">
           <motion.div key={pageKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
