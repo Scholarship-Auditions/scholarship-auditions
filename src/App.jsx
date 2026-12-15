@@ -797,9 +797,12 @@ function ContactPage() {
     }
 
     setStatus('loading')
+    const controller = new AbortController()
+    const timeoutId = window.setTimeout(() => controller.abort(), 15000)
     try {
       const response = await fetch('https://formsubmit.co/ajax/miriam.hendricks@scholarshipauditions.com', {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -821,9 +824,15 @@ function ContactPage() {
 
       setStatus('success')
       setForm(initialForm)
-    } catch {
+    } catch (error) {
       setStatus('delivery-error')
-      setDeliveryError('We could not send your message. Your information is still here, so you can try again or email miriam.hendricks@scholarshipauditions.com.')
+      setDeliveryError(
+        error?.name === 'AbortError'
+          ? 'Delivery timed out. Your information is still here, so you can try again or email miriam.hendricks@scholarshipauditions.com.'
+          : 'We could not send your message. Your information is still here, so you can try again or email miriam.hendricks@scholarshipauditions.com.',
+      )
+    } finally {
+      window.clearTimeout(timeoutId)
     }
   }
 
